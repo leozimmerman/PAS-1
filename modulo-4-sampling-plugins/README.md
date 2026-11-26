@@ -27,43 +27,6 @@ Cada ejemplo tiene un `.jucer` y un `CMakeLists.txt`, igual que HelloJuce del m�
 Projucer toma JUCE de su *Global Path*; CMake lo busca en la carpeta `JUCE` al lado de `PAS-1`
 (si copiás un ejemplo a otro lugar, usá `-DJUCE_PATH`). El README de cada ejemplo lo explica.
 
-## Debug y Release
-
-El mismo código se puede compilar de dos formas. **Debug** es para escribir y buscar errores; **Release**, para usar el programa o pasárselo a otra persona.
-
-| | Debug | Release |
-|---|---|---|
-| Optimización | Ninguna: el compilador traduce el código tal cual | Alta: reordena, saca cuentas que sobran, usa instrucciones vectoriales |
-| Velocidad | Lenta (el procesamiento de audio puede ir 5 a 10 veces más lento) | Rápida |
-| Debugger | Breakpoints, paso a paso, ver el valor de las variables | Salta de forma rara; muchas variables aparecen como "optimizadas" |
-| `jassert` | Activos: frenan el programa cuando algo está mal | No existen |
-| `DBG (...)` | Imprime en la consola | No hace nada |
-| Tamaño | Grande (el VST3 del 02 pesa unos 20 MB) | Mucho más chico |
-
-Para audio, esto importa por tres cosas:
-
-- **Clicks en Debug no siempre son un error.** Si el procesamiento es pesado, en Debug el bloque puede no llegar a tiempo y se escuchan cortes.
-  Antes de concluir que el algoritmo es lento, probalo en Release.
-- **Los `jassert` son avisos.** JUCE tiene muchos: un índice fuera de rango, una función llamada desde el hilo equivocado,
-  un `juce::String` con tildes escrito como texto común. En Debug el programa se frena y te muestra la línea; en Release el error pasa de largo
-  (a veces sin síntomas, a veces con un cuelgue).
-- **En Windows, un programa en Debug no anda en otra computadora.** Usa las librerías de depuración de Visual Studio,
-  que solo están instaladas donde hay Visual Studio. Lo que compartís (un plugin, una app) va en Release.
-
-### Cómo elegir la configuración
-
-| Herramienta | Cómo |
-|---|---|
-| Xcode | *Product → Scheme → Edit Scheme... → Run → Build Configuration* |
-| Visual Studio | El desplegable *Debug / Release* de la barra de arriba |
-| Linux Makefile (Projucer) | `make CONFIG=Release` |
-| CMake con Xcode o Visual Studio | `cmake --build build --config Release` |
-| CMake con Makefiles o Ninja (Mac y Linux por defecto) | `cmake -B build -DCMAKE_BUILD_TYPE=Release` y después `cmake --build build` |
-
-El resultado queda en una carpeta `Debug` o `Release` (por ejemplo `Builds/MacOSX/build/Release/`); el README de cada ejemplo dice dónde.
-
-**Regla práctica:** mientras escribís y probás, Debug. Para medir rendimiento, tocar en vivo o compartir, Release.
-
 ## Plugins
 
 Un plugin no se ejecuta solo: lo carga un **host** (un DAW, o el AudioPluginHost de JUCE). Lo compilamos en tres formatos:

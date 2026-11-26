@@ -93,7 +93,6 @@ En Windows, un plugin en Debug no carga en una computadora sin Visual Studio.
 - **CMake:** `cmake --build build --config Release` (Windows) o `cmake -B build -DCMAKE_BUILD_TYPE=Release` (Mac y Linux).
 
 Si en Debug el audio se corta, probá en Release antes de pensar que el código está mal.
-Más detalle en [Debug y Release](../../README.md#debug-y-release), en el README del módulo.
 
 ## Instalar
 

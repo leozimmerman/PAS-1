@@ -56,7 +56,9 @@ En Linux hacen falta las [dependencias de JUCE](https://github.com/juce-framewor
 
 ### Debug y Release
 Las tablas son para **Debug** (para desarrollar). Para tocar o compartir, compilá en **Release**: es mucho más rápido.
-Más detalle en [Debug y Release](../../README.md#debug-y-release), en el README del módulo.
+(en Xcode, *Product → Scheme → Edit Scheme... → Run → Build Configuration*; en Visual Studio, el desplegable *Debug / Release* de arriba;
+en Linux Makefile, `make CONFIG=Release`; en CMake, `cmake --build build --config Release` en Windows o `cmake -B build -DCMAKE_BUILD_TYPE=Release` en Mac y Linux).
+Si en Debug el audio se corta, probá en Release antes de pensar que el código está mal.
 
 ## Instalar
 

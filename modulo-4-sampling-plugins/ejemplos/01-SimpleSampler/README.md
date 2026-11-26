@@ -62,6 +62,5 @@ Todo lo de arriba compila en **Debug**: sin optimizar, con debugger y `jassert`,
 **Release** es la versión optimizada, mucho más rápida: la que usás para tocar o compartir
 (en Xcode, *Edit Scheme... → Build Configuration*; en Visual Studio, el desplegable de arriba;
 en CMake, `--config Release` o `-DCMAKE_BUILD_TYPE=Release`).
-Más detalle en [Debug y Release](../../README.md#debug-y-release), en el README del módulo.
 
 Más detalle en el [README de HelloJuce](../../../modulo-1-entorno/ejemplo/HelloJuce/README.md).
