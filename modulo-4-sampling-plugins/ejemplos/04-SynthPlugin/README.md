@@ -5,7 +5,7 @@ seno monofónico con ADSR, y cada mensaje MIDI atendido en su muestra exacta (el
 
 | | 04-MidiTiming | SynthPlugin |
 |---|---|---|
-| Tipo | App | Instrumento: *Plugin is a Synth* + *MIDI Input* (en CMake, `IS_SYNTH` y `NEEDS_MIDI_INPUT`). VST3 *Instrument/Synth*, AU `aumu` |
+| Tipo | App | Instrumento: *Plugin is a Synth* + *Plugin MIDI Input* (en CMake, `IS_SYNTH` y `NEEDS_MIDI_INPUT`). VST3 *Instrument/Synth*, AU `aumu` |
 | Buses | `setAudioChannels (0, 2)` | Solo un bus de salida: un instrumento no tiene entrada de audio |
 | MIDI de hardware | `deviceManager` + `MidiMessageCollector` | Lo manda el host, en el `MidiBuffer` de `processBlock`, con la posición de cada mensaje en el bloque |
 | Teclado en pantalla | `MidiKeyboardState` en `MainComponent` | El estado vive en el procesador y el editor lo dibuja; se suma al MIDI del host con `processNextMidiBuffer` |

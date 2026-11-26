@@ -12,6 +12,11 @@ Primero, tocar un archivo de audio con un teclado: sampling. Después, pasar de 
 | [`ejemplos/04-SynthPlugin`](ejemplos/04-SynthPlugin) | El 04-MidiTiming del módulo 3 como plugin de instrumento: solo bus de salida, el MIDI llega del host en `processBlock` (exacto a la muestra), teclado en pantalla |
 | [`ejemplos/05-SamplerPlugin`](ejemplos/05-SamplerPlugin) | El 01-SimpleSampler como plugin de instrumento: el sample vive en el procesador, `getCallbackLock`, el estado guarda la ruta del archivo y lo recarga |
 
+## Ejercicio
+
+La consigna del sábado está en [`ejercicios/`](ejercicios): **TP 4**, un plugin propio. Parte 1: compilar, instalar y abrir un plugin
+en un DAW, y crear uno en blanco desde Projucer. Parte 2: un efecto o instrumento propio, con parámetros automatizables y estado guardado.
+
 ## Compilar
 
 Cada ejemplo tiene un `.jucer` y un `CMakeLists.txt`, igual que HelloJuce del módulo 1:

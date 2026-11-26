@@ -107,7 +107,6 @@ Algunos tutoriales usan Projucer y otros CMake. El código de `Source/` sirve ig
 | Recurso | Para qué | Módulo |
 |---|---|---|
 | AudioPluginHost | Host simple para probar plugins. Viene con JUCE, en `extras/AudioPluginHost` | [4] |
-| [pluginval](https://github.com/Tracktion/pluginval) | Prueba que un plugin no falle en un DAW. Usarlo antes de entregar | [4] |
 | [Reaper](https://www.reaper.fm/) | DAW con período de prueba gratuito | [4] |
 | [Tracktion Waveform Free](https://www.tracktion.com/products/waveform-free) | DAW gratuito | [4] |
 | [Ableton Live (prueba)](https://www.ableton.com/en/trial/) | DAW con versión de prueba | [4] |
