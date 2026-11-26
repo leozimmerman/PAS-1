@@ -57,4 +57,11 @@ cmake --build build
 En Windows también se puede abrir esta carpeta en Visual Studio (*Abrir una carpeta local*) y ejecutar *SimpleSampler.exe*.
 En Linux hacen falta las [dependencias de JUCE](https://github.com/juce-framework/JUCE/blob/master/docs/Linux%20Dependencies.md).
 
+### Debug y Release
+Todo lo de arriba compila en **Debug**: sin optimizar, con debugger y `jassert`, ideal para desarrollar.
+**Release** es la versión optimizada, mucho más rápida: la que usás para tocar o compartir
+(en Xcode, *Edit Scheme... → Build Configuration*; en Visual Studio, el desplegable de arriba;
+en CMake, `--config Release` o `-DCMAKE_BUILD_TYPE=Release`).
+Más detalle en [Debug y Release](../../README.md#debug-y-release), en el README del módulo.
+
 Más detalle en el [README de HelloJuce](../../../modulo-1-entorno/ejemplo/HelloJuce/README.md).
