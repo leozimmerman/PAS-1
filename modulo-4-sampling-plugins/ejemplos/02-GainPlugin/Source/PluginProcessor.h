@@ -58,7 +58,7 @@ public:
 private:
     static juce::AudioProcessorValueTreeState::ParameterLayout createParameters();
 
-    // El valor actual del parámetro "gain". getRawParameterValue devuelve un std::atomic<float>
+    // El valor actual del parámetro "volume". getRawParameterValue devuelve un std::atomic<float>
     // (ver ejemplo 02 del módulo 2): el host y el editor lo escriben, el hilo de audio lo lee.
     std::atomic<float>* gain = nullptr;
 

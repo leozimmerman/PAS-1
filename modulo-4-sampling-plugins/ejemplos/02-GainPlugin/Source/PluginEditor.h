@@ -22,7 +22,7 @@ private:
     GainPluginProcessor& pluginProcessor;   // el procesador que creó este editor
 
     juce::Slider gainSlider;
-    juce::Label  gainLabel { {}, "Gain" };
+    juce::Label  gainLabel { {}, "Volume" };
     juce::Label  versionLabel;              // la versión del proyecto, abajo a la derecha
 
     // El "attachment" conecta el slider con el parámetro, en los dos sentidos:

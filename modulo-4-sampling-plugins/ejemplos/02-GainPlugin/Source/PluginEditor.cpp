@@ -21,9 +21,9 @@ GainPluginEditor::GainPluginEditor (GainPluginProcessor& p)
     addAndMakeVisible (versionLabel);
 
     // ==== Conectar el slider con el parámetro ====
-    // No hace falta setRange ni setValue: el attachment toma el rango y el valor del parámetro "gain".
+    // No hace falta setRange ni setValue: el attachment toma el rango y el valor del parámetro "volume".
     gainAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (
-        pluginProcessor.parameters, "gain", gainSlider);
+        pluginProcessor.parameters, "volume", gainSlider);
 
     setSize (200, 220);
 }

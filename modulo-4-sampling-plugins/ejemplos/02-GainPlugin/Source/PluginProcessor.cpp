@@ -17,7 +17,7 @@ GainPluginProcessor::GainPluginProcessor()
                           .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
       parameters (*this, nullptr, "PARAMETERS", createParameters())
 {
-    gain = parameters.getRawParameterValue ("gain");
+    gain = parameters.getRawParameterValue ("volume");
 }
 
 GainPluginProcessor::~GainPluginProcessor()
@@ -44,17 +44,17 @@ bool GainPluginProcessor::isBusesLayoutSupported (const BusesLayout& layouts) co
 // (dibujar una curva que lo mueve en el tiempo), mapearlo a un controlador MIDI y guardarlo.
 //
 // Cada parámetro tiene:
-//   - un ID ("gain"): no lo cambies después de publicar el plugin, o los proyectos viejos
+//   - un ID ("volume"): no lo cambies después de publicar el plugin, o los proyectos viejos
 //     no lo van a encontrar;
-//   - un nombre para mostrar ("Gain");
+//   - un nombre para mostrar ("Volume");
 //   - un rango y un valor inicial: de 0 a 1, empezando en 1 (igual que en el 03-GainPan).
 
 juce::AudioProcessorValueTreeState::ParameterLayout GainPluginProcessor::createParameters()
 {
     juce::AudioProcessorValueTreeState::ParameterLayout layout;
 
-    layout.add (std::make_unique<juce::AudioParameterFloat> (juce::ParameterID { "gain", 1 },
-                                                             "Gain",
+    layout.add (std::make_unique<juce::AudioParameterFloat> (juce::ParameterID { "volume", 1 },
+                                                             "Volume",
                                                              juce::NormalisableRange<float> (0.0f, 1.0f, 0.01f),
                                                              1.0f));
     return layout;
@@ -115,7 +115,7 @@ juce::AudioProcessorEditor* GainPluginProcessor::createEditor()
 //
 // El árbol de parámetros se convierte a XML y el XML a bytes:
 //
-//   <PARAMETERS><PARAM id="gain" value="0.5"/></PARAMETERS>
+//   <PARAMETERS><PARAM id="volume" value="0.5"/></PARAMETERS>
 
 void GainPluginProcessor::getStateInformation (juce::MemoryBlock& destData)
 {
