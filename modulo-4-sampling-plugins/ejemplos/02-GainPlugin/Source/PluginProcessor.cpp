@@ -84,8 +84,6 @@ void GainPluginProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::
 {
     float g = gain->load();
 
-    // Ganancia: cada muestra multiplicada por g (como en el 03-GainPan del módulo 2).
-    // Si movés el gain rápido se puede escuchar "zipper noise": se arregla con el suavizado del módulo 2.
     for (int channel = 0; channel < buffer.getNumChannels(); ++channel)
     {
         for (int i = 0; i < buffer.getNumSamples(); ++i)

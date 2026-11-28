@@ -23,6 +23,7 @@ private:
 
     juce::Slider gainSlider;
     juce::Label  gainLabel { {}, "Gain" };
+    juce::Label  versionLabel;              // la versión del proyecto, abajo a la derecha
 
     // El "attachment" conecta el slider con el parámetro, en los dos sentidos:
     // si movés el slider cambia el parámetro, y si el host lo mueve (automatización) se mueve el slider.

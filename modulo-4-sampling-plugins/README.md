@@ -40,7 +40,7 @@ Para que el DAW lo encuentre, se copia a la carpeta de plugins del sistema:
 | Sistema | VST3 | AU |
 |---|---|---|
 | macOS | `~/Library/Audio/Plug-Ins/VST3/` | `~/Library/Audio/Plug-Ins/Components/` |
-| Windows | `C:\Program Files\Common Files\VST3\` (pide permisos de administrador) | — |
+| Windows | En el Explorador: **Disco local (C:) → Archivos de programa → Archivos comunes → VST3** (la ruta real es `C:\Program Files\Common Files\VST3\`). Pide permisos de administrador; si no existe, creala | — |
 | Linux | `~/.vst3/` | — |
 
 **La copia puede ser automática.** En Projucer, la opción *Enable Plugin Copy Step* (en *Exporters → tu exportador → Debug / Release*)

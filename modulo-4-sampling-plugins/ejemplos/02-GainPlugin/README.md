@@ -58,6 +58,8 @@ la opción *Enable Plugin Copy Step*. Si está activada, **cada vez que compilá
 - Viene **desactivada en Visual Studio**: la carpeta de Windows necesita permisos de administrador. Si la activás, abrí Visual Studio como administrador o la compilación falla al copiar.
 - Para cambiarla: en Projucer, *Exporters → (tu exportador) → Debug* (y *Release*) → *Enable Plugin Copy Step*,
   y después *Save and Open in IDE* para regenerar el proyecto. Ahí mismo están las carpetas de destino (*VST3 Binary Location*, *AU Binary Location*).
+  En Visual Studio, *VST3 Binary Location* dice `%CommonProgramW6432%\VST3`: `%...%` es una variable de Windows que vale
+  `C:\Program Files\Common Files`, o sea, en el Explorador en castellano, **Archivos de programa → Archivos comunes → VST3**.
 - Ojo: si el DAW tiene el plugin cargado mientras compilás, la copia puede fallar o el DAW seguir usando la versión vieja. Cerrá el DAW (o sacá el plugin) antes de recompilar.
 
 ### Con CMake
@@ -101,7 +103,7 @@ Un plugin no se "abre": se copia a la carpeta donde el DAW lo busca.
 | Sistema | VST3 | AU |
 |---|---|---|
 | macOS | `~/Library/Audio/Plug-Ins/VST3/` | `~/Library/Audio/Plug-Ins/Components/` |
-| Windows | `C:\Program Files\Common Files\VST3\` (pide permisos de administrador) | — |
+| Windows | **Archivos de programa → Archivos comunes → VST3** (ruta real: `C:\Program Files\Common Files\VST3\`; pide permisos de administrador) | — |
 | Linux | `~/.vst3/` | — |
 
 `~` es tu carpeta de usuario. En el Finder, `~/Library` está oculta: *Ir → Ir a la carpeta...* y escribir la ruta.
@@ -116,7 +118,17 @@ cp -R build/GainPlugin_artefacts/AU/GainPlugin.component ~/Library/Audio/Plug-In
 mkdir -p ~/.vst3 && cp -R build/GainPlugin_artefacts/VST3/GainPlugin.vst3 ~/.vst3/
 ```
 
-En Windows, copiá la carpeta `GainPlugin.vst3` a `C:\Program Files\Common Files\VST3\` con el Explorador (acepta el aviso de administrador).
+En Windows, copiá la carpeta `GainPlugin.vst3` con el Explorador a **Disco local (C:) → Archivos de programa → Archivos comunes → VST3** (acepta el aviso de administrador).
+
+**Windows: si no encontrás la carpeta `VST3`**
+- **Nombres en castellano y en inglés:** el Explorador muestra **Archivos de programa** y **Archivos comunes**, pero los nombres reales
+  son `Program Files` y `Common Files`. En la terminal, en CMake o en la configuración de un DAW la ruta es `C:\Program Files\Common Files\VST3`:
+  `C:\Archivos de programa\...` no existe.
+- **Ir directo:** pegá `C:\Program Files\Common Files\VST3` en la barra de direcciones del Explorador,
+  o apretá `Windows + R` y escribí `%CommonProgramW6432%\VST3` (la misma ruta que usa Projucer).
+- **Si no existe**, es que todavía no instalaste ningún plugin VST3: creala. Dentro de `Archivos comunes`,
+  *Nuevo → Carpeta*, con el nombre `VST3` (pide permiso de administrador).
+- **No es** `Program Files (x86)\Common Files\VST3`: esa es para plugins de 32 bits, y los nuestros son de 64.
 
 ### Que el DAW lo encuentre
 - Casi todos los DAW buscan plugins nuevos al abrirse; si no aparece, buscá **Rescan** en las preferencias de plugins
